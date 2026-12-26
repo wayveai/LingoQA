@@ -33,6 +33,10 @@ def evaluate(predictions_path: str, batch_size: int) -> float:
      
     merged = pd.merge(predictions, references, on=[Keys.question_id, Keys.segment_id])
     print(f"Matched {len(merged)} predictions with references.")
+    if merged.empty:
+        raise click.ClickException(
+            "No predictions matched the benchmark. Check question_id and segment_id in the predictions CSV."
+        )
     if len(merged) != 500:
         print("WARNING! You are evaluating on a subset of the LingoQA benchmark. Please check your input file for missing or mis-matched examples.")
 
